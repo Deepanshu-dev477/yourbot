@@ -1,0 +1,13 @@
+# Worker on the VPS (docs/DEPLOYMENT.md §2). Env comes from /etc/yourbot/worker.env (never in git).
+services:
+  worker:
+    image: ${WORKER_IMAGE:-ghcr.io/yourbot/worker:latest}
+    env_file: /etc/yourbot/worker.env
+    restart: unless-stopped
+    stop_grace_period: 60s # let in-flight jobs finish (worker closes on SIGTERM)
+    deploy:
+      resources:
+        limits: { memory: 2g } # PDF rendering + OCR peak; raise for large scans
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }

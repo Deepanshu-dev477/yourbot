@@ -1,0 +1,22 @@
+{
+  "name": "@yourbot/react",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.tsx" },
+  "scripts": { "lint": "eslint .", "typecheck": "tsc -p . --noEmit", "test": "vitest run" },
+  "dependencies": { "@yourbot/widget-loader": "workspace:*" },
+  "peerDependencies": { "react": ">=18" },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@yourbot/config": "workspace:*",
+    "eslint": "^9.39.5",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@yourbot/widget-loader",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./mount": "./src/widget.ts" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@yourbot/config": "workspace:*",
+    "@yourbot/theme": "workspace:*",
+    "esbuild": "^0.25.12",
+    "eslint": "^9.39.5",
+    "happy-dom": "^21.0.4",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

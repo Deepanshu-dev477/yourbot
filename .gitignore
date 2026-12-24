@@ -1,0 +1,18 @@
+node_modules
+.next
+dist
+out
+coverage
+.turbo
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+playwright-report
+test-results
+.DS_Store
+yourbot-docs.zip
+.storage
+
+# Built from packages/widget-loader
+apps/web/public/v1/widget.js

@@ -1,0 +1,6 @@
+{
+  "extends": "@yourbot/config/tsconfig/nextjs.json",
+  "compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["./src/*"] }, "types": ["node"] },
+  "include": ["next-env.d.ts", "src", "scripts", ".next/types/**/*.ts", "*.config.ts", "e2e"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,1 @@
+{ "extends": "@yourbot/config/tsconfig/library.json", "include": ["src", "tests", "drizzle.config.ts"] }

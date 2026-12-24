@@ -1,0 +1,31 @@
+/* YourBot design tokens. Brand values are overridden per tenant at runtime (brandingToCssVars). */
+:root {
+  --yb-brand: #4f46e5;
+  --yb-brand-fg: #ffffff;
+  --yb-header-bg: var(--yb-brand);
+  --yb-header-fg: var(--yb-brand-fg);
+  --yb-bg: #ffffff;
+  --yb-surface: #f6f7f9;
+  --yb-text: #111827;
+  --yb-text-muted: #6b7280;
+  --yb-border: #e5e7eb;
+  --yb-danger: #b91c1c;
+  --yb-success: #047857;
+  --yb-radius: 16px;
+  --yb-radius-sm: 8px;
+  --yb-space-1: 4px;
+  --yb-space-2: 8px;
+  --yb-space-3: 12px;
+  --yb-space-4: 16px;
+  --yb-space-6: 24px;
+  --yb-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+[data-mode="dark"] {
+  --yb-bg: #0f1115;
+  --yb-surface: #1a1d23;
+  --yb-text: #f3f4f6;
+  --yb-text-muted: #9ca3af;
+  --yb-border: #2a2e36;
+  --yb-danger: #f87171;
+  --yb-success: #34d399;
+}

@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@yourbot/theme/tokens.css";
+
+/* Shared chat components use the same utilities. */
+@source "../../../../packages/ui/src";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+/* Every colour comes from --yb-* tokens (docs/UI_GUIDELINES.md §3). shadcn names map onto them. */
+@theme inline {
+  --color-brand: var(--yb-brand);
+  --color-brand-fg: var(--yb-brand-fg);
+  --color-header: var(--yb-header-bg);
+  --color-header-fg: var(--yb-header-fg);
+  --color-background: var(--yb-bg);
+  --color-foreground: var(--yb-text);
+  --color-surface: var(--yb-surface);
+  --color-muted: var(--yb-surface);
+  --color-muted-foreground: var(--yb-text-muted);
+  --color-border: var(--yb-border);
+  --color-input: var(--yb-border);
+  --color-ring: var(--yb-brand);
+  --color-primary: var(--yb-brand);
+  --color-primary-foreground: var(--yb-brand-fg);
+  --color-destructive: var(--yb-danger);
+  --color-success: var(--yb-success);
+  --radius-yb: var(--yb-radius);
+  --radius-yb-sm: var(--yb-radius-sm);
+  --font-sans: var(--yb-font);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  /* 16px inputs prevent iOS zoom (UI_GUIDELINES §6). */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

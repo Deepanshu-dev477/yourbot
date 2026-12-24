@@ -1,0 +1,19 @@
+{
+  "name": "@yourbot/chat-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./react": "./src/react.ts" },
+  "scripts": { "lint": "eslint .", "typecheck": "tsc -p .", "test": "vitest run" },
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@yourbot/config": "workspace:*",
+    "eslint": "^9.39.5",
+    "react": "^19.3.1",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "yourbot",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "pnpm --filter @yourbot/web test:e2e",
+    "format": "prettier --write .",
+    "db:up": "docker compose up -d",
+    "db:generate": "pnpm --filter @yourbot/db exec drizzle-kit generate",
+    "db:migrate": "pnpm --filter @yourbot/db migrate",
+    "db:studio": "pnpm --filter @yourbot/db studio",
+    "eval": "pnpm --filter @yourbot/web eval"
+  },
+  "devDependencies": {
+    "@yourbot/config": "workspace:*",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "turbo": "^2.11.16",
+    "typescript": "~5.9.3"
+  }
+}

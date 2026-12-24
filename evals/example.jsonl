@@ -1,0 +1,8 @@
+// Sample eval for the local "pilot" workspace (BSc CS Syllabus + Hostel FAQ from the Phase 2 test).
+// Replace with 30–50 real questions per pilot client: docs/RAG_PIPELINE.md §5.
+{"question": "Which subjects are taught in semester 3?", "expect": ["Data Structures"]}
+{"question": "What does semester 4 cover?", "expect": ["Computer Networks"]}
+{"question": "Is there a girls' hostel?", "expect": ["200 rooms"], "role": "admin"}
+{"question": "Is there a girls' hostel?", "refuse": true, "forbid": ["200 rooms"]}
+{"question": "What is on the canteen menu on Friday?", "refuse": true}
+{"question": "Who won the cricket world cup?", "refuse": true}

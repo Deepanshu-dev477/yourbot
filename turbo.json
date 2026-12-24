@@ -1,0 +1,12 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalEnv": ["NODE_ENV"],
+  "globalPassThroughEnv": ["YB_API_URL", "YB_APP_URL", "DATABASE_URL", "DATABASE_URL_UNPOOLED", "REDIS_URL", "API_KEY_PEPPER", "AUTH_SECRET"],
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "outputs": [".next/**", "!.next/cache/**", "dist/**", "public/v1/widget.js"] },
+    "dev": { "cache": false, "persistent": true },
+    "lint": {},
+    "typecheck": { "dependsOn": ["^typecheck"] },
+    "test": { "outputs": [] }
+  }
+}
