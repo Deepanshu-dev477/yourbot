@@ -23,6 +23,26 @@
 | Email | Resend or AWS SES |
 | Monitoring | Sentry (errors), Better Stack (uptime + logs) |
 
+### Web app in Docker (instead of Vercel)
+
+`apps/web/Dockerfile` builds the web app (dashboard, API, `/embed`, `/docs`, `/v1/widget.js`) as a
+standalone Next.js server, for self-hosting on a VPS. Put it behind a reverse proxy that serves HTTPS
+(Caddy, Nginx or a load balancer) for both the app and CDN domains.
+
+```bash
+# build from the repo root; the URLs are baked into widget.js
+docker build -f apps/web/Dockerfile -t yourbot-web:<sha> \
+  --build-arg YB_APP_URL=https://app.yourbot.com --build-arg YB_API_URL=https://app.yourbot.com .
+# run with the same settings as Vercel (docs/GO_LIVE.md step 7), in /etc/yourbot/web.env
+docker run -d --name yourbot-web --restart unless-stopped -p 3000:3000 \
+  --env-file /etc/yourbot/web.env yourbot-web:<sha>
+```
+
+- The image sets `AUTH_TRUST_HOST=true`, which Auth.js needs outside Vercel. Only expose port 3000 through your proxy, so the `Host` header it trusts is always yours.
+- The image has a health check on `/api/health`; `docker ps` shows `healthy` once the database and Redis respond.
+- `next.config.ts` turns on standalone output only when `NEXT_OUTPUT=standalone`, so Vercel builds are unchanged.
+- It has its own ignore file (`apps/web/Dockerfile.dockerignore`), because the root `.dockerignore` is for the worker.
+
 ### Worker on the VPS
 
 The worker ships as a Docker image (`apps/worker/Dockerfile`, built from the repo root; CI builds it on every PR).

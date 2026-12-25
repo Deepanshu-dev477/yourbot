@@ -14,6 +14,10 @@ const securityHeaders = [
 ];
 
 const config: NextConfig = {
+  // Docker builds set NEXT_OUTPUT=standalone (apps/web/Dockerfile); Vercel builds leave it unset.
+  ...(process.env.NEXT_OUTPUT === "standalone"
+    ? { output: "standalone" as const, outputFileTracingRoot: resolve(import.meta.dirname, "../..") }
+    : {}),
   transpilePackages: ["@yourbot/theme", "@yourbot/ui", "@yourbot/ai", "@yourbot/chat-core", "@yourbot/db", "@yourbot/storage", "@yourbot/jobs"],
   // Queue clients run as plain Node modules; bundling trips on BullMQ optional backends.
   serverExternalPackages: ["bullmq", "ioredis", "@anthropic-ai/sdk"],

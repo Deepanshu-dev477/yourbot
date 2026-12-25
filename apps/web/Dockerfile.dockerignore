@@ -1,0 +1,16 @@
+# Used instead of the root .dockerignore when building apps/web/Dockerfile.
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/coverage
+**/playwright-report
+**/test-results
+.git
+.env
+.env.*
+.storage
+apps/worker
+apps/web/public/v1/widget.js
+*.zip
+*.docx

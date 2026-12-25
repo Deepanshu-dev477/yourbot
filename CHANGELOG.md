@@ -5,6 +5,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ## [Unreleased]
 
 ### Added
+- `apps/web/Dockerfile`: the web app as a standalone Docker image with a health check, for self-hosting instead of Vercel (`docs/DEPLOYMENT.md`).
 - `docs/GO_LIVE.md`: step-by-step guide to setting up production and taking a client live, with troubleshooting and a checklist.
 - Public docs at `/docs`: integration guide, API reference (public and server endpoints) and the admin panel example, built from the Markdown in the repository; linked from the home page and the Install page.
 - Operations (Phase 6): `GET /api/health` for uptime monitors (database, Redis, worker backlog); per-workspace daily spend alert to `ALERT_WEBHOOK_URL` (`DAILY_SPEND_ALERT_USD`, default $5); weekly encrypted database backup workflow and a restore drill in `docs/DEPLOYMENT.md`.
